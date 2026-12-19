@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atalho"
+  short_description: "Respostas diretas e decisões do dia a dia"
+  default_prompt: "Use $atalho para conferir esta tarefa e entregar o resultado de forma direta."
