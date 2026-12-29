@@ -164,3 +164,7 @@ Para testar outras situações, veja os [sete exemplos de verificação](testes/
 O gerenciador local é opcional. Quem mantém a distribuição pode executar `python3 -m unittest discover -s testes -v` ou `py -3 -m unittest discover -s testes -v`. Esses testes verificam a estrutura, o conteúdo do ZIP, a reinstalação e a preservação de alterações locais. Não fazem chamadas a modelos.
 
 Antes de publicar uma atualização, gere o pacote com `python3 gerenciar.py empacotar`, confira o conteúdo e atualize `pacotes/atalho.zip`. O ZIP deve corresponder à pasta `skills/atalho`.
+
+## Licença
+
+[MIT](LICENSE). Você pode usar, alterar e redistribuir, inclusive em trabalho pago, mantendo o aviso de autoria.
