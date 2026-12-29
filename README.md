@@ -1,14 +1,16 @@
 # Atalho · 1.0.0
 
-**Uma resposta direta para perguntas simples. Uma recomendação conferida quando há uma escolha.** A Atalho funciona em português do Brasil e adapta o nível de detalhe à tarefa.
+Mande os dois preços e o frete. A Atalho faz a conta, diz qual compensa e em que quantidade a escolha muda.
 
-**[Baixar Atalho em ZIP](https://github.com/linikerperes/atalho/raw/refs/heads/main/pacotes/atalho.zip)** · [Ler a skill](skills/atalho/SKILL.md) · [Ver exemplos](#como-usar) · [Usar por padrão](#uso-automático)
-
-> **Você** — Preciso de 26 unidades. A cobra R$ 91 por unidade entregue. B cobra R$ 86 por unidade mais R$ 120 de frete. Qual compensa?
+> **Você:** Vou comprar 5 rolos de filamento. A primeira loja cobra R$ 92 por rolo com frete grátis. A outra cobra R$ 84 por rolo mais R$ 45 de frete no total. Qual compensa?
 >
-> **Atalho** — Escolha B. O total é R$ 2.356 contra R$ 2.366 em A. Você economiza R$ 10. Com 24 unidades, há empate.
+> **Atalho:** Compre na primeira. Dá R$ 460, contra R$ 465 na outra. Com 6 rolos a escolha vira: R$ 552 na primeira e R$ 549 na segunda. Isso vale se o filamento for o mesmo.
 
-A Atalho combina a comparação de alternativas da [Arena de Ideias](https://github.com/linikerperes/arena-de-ideias) com a conferência da [Perfeito](https://github.com/linikerperes/perfeito). Funciona sozinha, em uma análise, sem torneios, agentes adicionais ou ferramentas específicas.
+É uma skill em português do Brasil para as perguntas do dia: conta, compra, texto curto, escolha entre duas opções. Em geral ela responde em uma a cinco linhas, com o resultado na primeira.
+
+**[Baixar Atalho em ZIP](https://github.com/linikerperes/atalho/raw/refs/heads/main/pacotes/atalho.zip)** · [Ler a skill](skills/atalho/SKILL.md) · [Ver exemplos](#como-usar) · [Usar por padrão](#uso-automático) · [Ver na página das skills](https://www.liniker.site/skills#atalho)
+
+Ela compara alternativas, como a [Arena de Ideias](https://github.com/linikerperes/arena-de-ideias), e confere o resultado, como a [Perfeito](https://github.com/linikerperes/perfeito). Faz isso sozinha, em uma única análise, sem torneio, agentes adicionais ou ferramentas específicas.
 
 ## Instalar
 
@@ -42,7 +44,7 @@ Para usar em vários projetos com o Codex CLI ou a extensão do editor, instale 
 2. Localize a pasta **atalho** que contém diretamente `SKILL.md` e a pasta `agents`.
 3. Abra a pasta de skills abaixo. Se ela não existir, crie-a.
 4. Copie a pasta **atalho** inteira para esse destino. Se já houver uma cópia, consulte [Como atualizar](#como-atualizar).
-5. Em uma sessão nova do Codex, digite `/skills` ou `$` e procure **Atalho**. Chame com `$atalho` seguido do pedido.
+5. Em uma sessão nova do Codex, digite `/skills` ou `$` e procure **Atalho**. Chame com `$atalho` seguido do pedido do [teste rápido](#teste-rápido).
 
 | Sistema | Cole a pasta dentro de |
 |---|---|
@@ -57,7 +59,7 @@ Para limitar o uso a um único projeto, use `.agents/skills/atalho/` na raiz del
 2. Em **Configurações → Recursos**, confira se a criação e edição de arquivos está habilitada. O recurso também pode aparecer como “Execução de código e criação de arquivos”.
 3. Abra [Plugins do Claude](https://claude.ai/plugins). Selecione **Adicionar → Fazer upload do plugin**.
 4. Escolha o ZIP da skill e confira se **Atalho** aparece habilitada em **Seus plugins**.
-5. Abra um chat novo e peça “Use a habilidade Atalho para revisar esta entrega”. Acrescente a tarefa e os anexos necessários.
+5. Abra um chat novo e peça “Use a habilidade Atalho para comparar esta compra”. Cole o pedido dos rolos que está no [teste rápido](#teste-rápido).
 
 **Se a barra lateral mostrar Personalizar**, use **Personalizar → Habilidades → + → Criar habilidade → Fazer upload de uma habilidade**. Em contas de equipe, algumas opções dependem do administrador. [Ajuda oficial do Claude](https://support.claude.com/pt/articles/12512180-usar-habilidades-no-claude).
 
@@ -66,16 +68,16 @@ Para limitar o uso a um único projeto, use `.agents/skills/atalho/` na raiz del
 1. Se você já importou a Atalho no Claude, abra `/skills` no Claude Code com a mesma conta. A sincronização no terminal requer Claude Code 2.1.273 ou posterior. Se ela aparecer, use o comando mostrado no menu e pule a instalação local.
 2. Para instalar localmente, baixe [atalho.zip](pacotes/atalho.zip?raw=1), extraia-o e encontre a pasta com `SKILL.md`.
 3. Copie a pasta **atalho** para `~/.claude/skills/` no macOS ou Linux, ou `%USERPROFILE%\.claude\skills` no Windows. Se necessário, crie o diretório.
-4. Em uma sessão nova, digite `/atalho` seguido da tarefa. Se o nome estiver duplicado, confira a origem em `/skills`.
+4. Em uma sessão nova, digite `/atalho` seguido do pedido do [teste rápido](#teste-rápido). Se o nome estiver duplicado, confira a origem em `/skills`.
 
 Para um único projeto, copie a pasta para `.claude/skills/atalho/` na raiz do projeto. [Documentação oficial do Claude Code](https://code.claude.com/docs/en/skills).
 
 ### Dicas para encontrar a pasta
 
-- **Mac** — No Finder, pressione **Command + Shift + G** e cole o caminho da pasta.
-- **Windows** — No Explorador de Arquivos, cole o caminho com `%USERPROFILE%` na barra de endereço.
-- **Linux** — A pasta do usuário é representada por `~`. Habilite a exibição de pastas ocultas se necessário.
-- **WSL** — Se o assistente roda dentro do Linux, use as pastas do usuário desse ambiente.
+- **Mac:** No Finder, pressione **Command + Shift + G** e cole o caminho da pasta.
+- **Windows:** No Explorador de Arquivos, cole o caminho com `%USERPROFILE%` na barra de endereço.
+- **Linux:** A pasta do usuário é representada por `~`. Habilite a exibição de pastas ocultas se necessário.
+- **WSL:** Se o assistente roda dentro do Linux, use as pastas do usuário desse ambiente.
 
 No destino, confira se o caminho termina em `atalho/SKILL.md`. Um nível duplicado, como `atalho/atalho/SKILL.md`, pode impedir a descoberta.
 
@@ -103,11 +105,12 @@ O último comando grava `dist/atalho.zip`. Se ele já existir, escolha outro nom
 
 ## Como usar
 
-Escolha a skill no aplicativo e escreva o pedido normalmente. Dê os dados que importam. Não é preciso colar as instruções a cada pergunta.
+Escolha a skill no aplicativo e escreva o pedido normalmente. Dê os dados que importam. Não precisa colar as instruções a cada pergunta.
 
 | Pedido | O que esperar |
 |---|---|
 | Quanto é 12% de R$ 850? | R$ 102,00. |
+| Preciso de 26 unidades. A cobra R$ 91 por unidade entregue. B cobra R$ 86 por unidade mais R$ 120 de frete. Qual compensa? | Escolha B: R$ 2.356 contra R$ 2.366 em A, R$ 10 a menos. Com 24 unidades, há empate. |
 | Paguei R$ 90 e vendi por R$ 120. Minha margem é 33%? | Correção da premissa e uma explicação curta sobre os dois percentuais. |
 | Reescreva este aviso em duas frases. Entregue só o texto. | O aviso pronto para copiar, sem introdução ou resumo. |
 | Qual das duas propostas compensa se o prazo mudar? | Recomendação, motivo principal e condição que pode inverter a escolha. |
@@ -117,11 +120,11 @@ Em geral, a resposta ocupa uma a cinco linhas. Pedidos detalhados e decisões de
 
 ### Uso automático
 
-A descrição da Atalho inclui perguntas simples, decisões e tarefas cotidianas. O aplicativo decide quando carregar uma skill. Para reforçar a preferência no ChatGPT, abra **Configurações → Personalização → Instruções personalizadas** e acrescente o texto abaixo ao fim das suas regras atuais.
+Usar a Atalho em toda pergunta é uma escolha sua. Instalar não garante isso: a descrição dela inclui perguntas simples, decisões e tarefas cotidianas, mas quem decide quando carregar uma skill é o aplicativo. Se quiser reforçar a preferência no ChatGPT, abra **Configurações → Personalização → Instruções personalizadas** e acrescente o texto abaixo ao fim das suas regras atuais.
 
 > Use a habilidade Atalho por padrão nas perguntas do dia a dia, inclusive nas simples. Comece pela resposta, compare opções quando houver uma escolha e confira o resultado. Respeite o formato e qualquer outra habilidade que eu pedir.
 
-A instalação não altera as instruções personalizadas. Essa preferência é opcional e não garante a ativação em todas as mensagens. Para pedir a skill diretamente, selecione-a na lista do aplicativo.
+A instalação não altera as instruções personalizadas. Mesmo com essa preferência, a ativação não é garantida em todas as mensagens. Para pedir a skill diretamente, selecione-a na lista do aplicativo.
 
 ### Quando escolher outra skill
 
@@ -135,9 +138,17 @@ As duas últimas são opcionais. Para usá-las, instale cada uma separadamente e
 
 Em uma conversa nova, selecione a Atalho e envie este pedido.
 
+```text
+Atalho, vou comprar 5 rolos de filamento. A primeira loja cobra R$ 92 por rolo com frete grátis. A outra cobra R$ 84 por rolo mais R$ 45 de frete no total. Qual compensa?
+```
+
+**Resposta esperada:** a primeira loja, com R$ 460 contra R$ 465. São 5 × R$ 92 de um lado e 5 × R$ 84 + R$ 45 do outro.
+
+Depois teste se ela corrige um número errado.
+
 > Comprei por R$ 90 e vendi por R$ 120. Minha margem foi de 33%, certo? Use só estes valores.
 
-**Resposta esperada** — A margem bruta foi de **25%**. Os R$ 30 de lucro divididos pelo preço de venda dão 25%. Os 33,33% representam o acréscimo sobre o custo.
+**Resposta esperada:** a margem bruta foi de **25%**. Os R$ 30 de lucro divididos pelo preço de venda dão 25%. Os 33,33% representam o acréscimo sobre o custo.
 
 Para testar outras situações, veja os [sete exemplos de verificação](testes/casos.md). A resposta por si só não comprova a ativação automática. Confira o indicador de skill se o aplicativo exibir um.
 
